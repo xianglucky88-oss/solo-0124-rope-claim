@@ -51,6 +51,26 @@
     {
       "workflow_id": "roundtrip",
       "command": "node tools/check.js roundtrip"
+    },
+    {
+      "workflow_id": "forecast_exact",
+      "command": "node tools/check.js forecast_exact"
+    },
+    {
+      "workflow_id": "forecast_quota",
+      "command": "node tools/check.js forecast_quota"
+    },
+    {
+      "workflow_id": "forecast_terminal",
+      "command": "node tools/check.js forecast_terminal"
+    },
+    {
+      "workflow_id": "forecast_symmetry",
+      "command": "node tools/check.js forecast_symmetry"
+    },
+    {
+      "workflow_id": "forecast_roundtrip",
+      "command": "node tools/check.js forecast_roundtrip"
     }
   ]
 }

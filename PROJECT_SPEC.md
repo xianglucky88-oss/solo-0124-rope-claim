@@ -22,3 +22,15 @@
 - 回放可决定重算。参见 `node tools/check.js roundtrip`。
 
 自动化测试套件暂缓，随仓提供有界的生产流程检查命令。
+
+## 战术预判
+
+由现有回放末状态出发，以双方可用动作、连续动作上限和剩余轮次展开同时决策树；每个第一轮响应独立计算极小极大得分，终局优先于体力及绳位评分。依据最差响应推荐动作，保留完整分支和剪枝统计。配额是从当前回放末状态开始的未来配额，每次预判重新计算。
+
+页面点击“载入进阶示例”，也可从 `GET /api/rope-claim/study-demo` 获取配置，再交由原计算接口。`study` 为可选参数。
+
+- 与穷举对照验证战术分支。参见 `node tools/check.js forecast_exact`。
+- 配额与连招共同限制响应。参见 `node tools/check.js forecast_quota`。
+- 终局不再展开预测。参见 `node tools/check.js forecast_terminal`。
+- 对称局势换边策略一致。参见 `node tools/check.js forecast_symmetry`。
+- 预判输入复现及剪枝可见。参见 `node tools/check.js forecast_roundtrip`。

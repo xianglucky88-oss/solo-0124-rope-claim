@@ -152,6 +152,90 @@
         "draw",
         "finished"
       ]
+    },
+    {
+      "id": "forecast-state",
+      "path": "domain/forecast-state.js",
+      "responsibility": "参与与穷举对照验证战术分支",
+      "used_by": [
+        "forecast_exact",
+        "forecast_quota",
+        "forecast_terminal",
+        "forecast_roundtrip"
+      ]
+    },
+    {
+      "id": "forecast-search",
+      "path": "domain/forecast-search.js",
+      "responsibility": "参与与穷举对照验证战术分支",
+      "used_by": [
+        "forecast_exact",
+        "forecast_symmetry"
+      ]
+    },
+    {
+      "id": "forecast-root",
+      "path": "domain/forecast-root.js",
+      "responsibility": "参与与穷举对照验证战术分支",
+      "used_by": [
+        "forecast_exact",
+        "forecast_terminal",
+        "forecast_symmetry",
+        "forecast_roundtrip"
+      ]
+    },
+    {
+      "id": "forecast-value",
+      "path": "domain/forecast-value.js",
+      "responsibility": "参与与穷举对照验证战术分支",
+      "used_by": [
+        "forecast_exact",
+        "forecast_symmetry"
+      ]
+    },
+    {
+      "id": "forecast-choices",
+      "path": "domain/forecast-choices.js",
+      "responsibility": "参与与穷举对照验证战术分支",
+      "used_by": [
+        "forecast_exact",
+        "forecast_symmetry"
+      ]
+    },
+    {
+      "id": "forecast-input",
+      "path": "domain/forecast-input.js",
+      "responsibility": "参与配额与连招共同限制响应",
+      "used_by": [
+        "forecast_quota",
+        "forecast_roundtrip"
+      ]
+    },
+    {
+      "id": "tactic-policy",
+      "path": "domain/tactic-policy.js",
+      "responsibility": "参与配额与连招共同限制响应",
+      "used_by": [
+        "forecast_quota"
+      ]
+    },
+    {
+      "id": "forecast-terminal",
+      "path": "domain/forecast-terminal.js",
+      "responsibility": "参与配额与连招共同限制响应",
+      "used_by": [
+        "forecast_quota",
+        "forecast_terminal"
+      ]
+    },
+    {
+      "id": "forecast-report",
+      "path": "domain/forecast-report.js",
+      "responsibility": "参与终局不再展开预测",
+      "used_by": [
+        "forecast_terminal",
+        "forecast_roundtrip"
+      ]
     }
   ],
   "workflows": [
@@ -334,6 +418,97 @@
         "replay",
         "reports"
       ]
+    },
+    {
+      "id": "forecast_exact",
+      "name": "与穷举对照验证战术分支",
+      "entry": "进阶示例 JSON / POST 计算接口",
+      "success": "与穷举对照验证战术分支",
+      "failure": "拒绝越界输入或领域算例不满足约束",
+      "verification": "node tools/check.js forecast_exact",
+      "steps": [
+        "以进阶示例进入 run",
+        "使用 forecast-state、forecast-search、forecast-root、forecast-value、forecast-choices 核对与穷举对照验证战术分支"
+      ],
+      "module_ids": [
+        "forecast-state",
+        "forecast-search",
+        "forecast-root",
+        "forecast-value",
+        "forecast-choices"
+      ]
+    },
+    {
+      "id": "forecast_quota",
+      "name": "配额与连招共同限制响应",
+      "entry": "进阶示例 JSON / POST 计算接口",
+      "success": "配额与连招共同限制响应",
+      "failure": "拒绝越界输入或领域算例不满足约束",
+      "verification": "node tools/check.js forecast_quota",
+      "steps": [
+        "以进阶示例进入 run",
+        "使用 forecast-input、tactic-policy、forecast-terminal、forecast-state 核对配额与连招共同限制响应"
+      ],
+      "module_ids": [
+        "forecast-input",
+        "tactic-policy",
+        "forecast-terminal",
+        "forecast-state"
+      ]
+    },
+    {
+      "id": "forecast_terminal",
+      "name": "终局不再展开预测",
+      "entry": "进阶示例 JSON / POST 计算接口",
+      "success": "终局不再展开预测",
+      "failure": "拒绝越界输入或领域算例不满足约束",
+      "verification": "node tools/check.js forecast_terminal",
+      "steps": [
+        "以进阶示例进入 run",
+        "使用 forecast-state、forecast-terminal、forecast-root、forecast-report 核对终局不再展开预测"
+      ],
+      "module_ids": [
+        "forecast-state",
+        "forecast-terminal",
+        "forecast-root",
+        "forecast-report"
+      ]
+    },
+    {
+      "id": "forecast_symmetry",
+      "name": "对称局势换边策略一致",
+      "entry": "进阶示例 JSON / POST 计算接口",
+      "success": "对称局势换边策略一致",
+      "failure": "拒绝越界输入或领域算例不满足约束",
+      "verification": "node tools/check.js forecast_symmetry",
+      "steps": [
+        "以进阶示例进入 run",
+        "使用 forecast-value、forecast-choices、forecast-search、forecast-root 核对对称局势换边策略一致"
+      ],
+      "module_ids": [
+        "forecast-value",
+        "forecast-choices",
+        "forecast-search",
+        "forecast-root"
+      ]
+    },
+    {
+      "id": "forecast_roundtrip",
+      "name": "预判输入复现及剪枝可见",
+      "entry": "进阶示例 JSON / POST 计算接口",
+      "success": "预判输入复现及剪枝可见",
+      "failure": "拒绝越界输入或领域算例不满足约束",
+      "verification": "node tools/check.js forecast_roundtrip",
+      "steps": [
+        "以进阶示例进入 run",
+        "使用 forecast-input、forecast-state、forecast-root、forecast-report 核对预判输入复现及剪枝可见"
+      ],
+      "module_ids": [
+        "forecast-input",
+        "forecast-state",
+        "forecast-root",
+        "forecast-report"
+      ]
     }
   ],
   "complexity": {
@@ -387,6 +562,31 @@
         "id": "roundtrip",
         "workflow_id": "roundtrip",
         "description": "回放可决定重算"
+      },
+      {
+        "id": "forecast_exact",
+        "workflow_id": "forecast_exact",
+        "description": "与穷举对照验证战术分支"
+      },
+      {
+        "id": "forecast_quota",
+        "workflow_id": "forecast_quota",
+        "description": "配额与连招共同限制响应"
+      },
+      {
+        "id": "forecast_terminal",
+        "workflow_id": "forecast_terminal",
+        "description": "终局不再展开预测"
+      },
+      {
+        "id": "forecast_symmetry",
+        "workflow_id": "forecast_symmetry",
+        "description": "对称局势换边策略一致"
+      },
+      {
+        "id": "forecast_roundtrip",
+        "workflow_id": "forecast_roundtrip",
+        "description": "预判输入复现及剪枝可见"
       }
     ]
   }
