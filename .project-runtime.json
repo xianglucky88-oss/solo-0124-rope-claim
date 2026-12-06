@@ -1,0 +1,56 @@
+{
+  "project_shape": "fullstack",
+  "language": "JavaScript",
+  "platforms": [
+    "Linux"
+  ],
+  "runtime": "Node.js 20+",
+  "source_extensions": [
+    ".js"
+  ],
+  "build_command": "npm run build",
+  "run_command": "npm start",
+  "testing": "deferred",
+  "workflow_checks": [
+    {
+      "workflow_id": "empty",
+      "command": "node tools/check.js empty"
+    },
+    {
+      "workflow_id": "symmetry",
+      "command": "node tools/check.js symmetry"
+    },
+    {
+      "workflow_id": "slip",
+      "command": "node tools/check.js slip"
+    },
+    {
+      "workflow_id": "recovery",
+      "command": "node tools/check.js recovery"
+    },
+    {
+      "workflow_id": "line",
+      "command": "node tools/check.js line"
+    },
+    {
+      "workflow_id": "time",
+      "command": "node tools/check.js time"
+    },
+    {
+      "workflow_id": "draw",
+      "command": "node tools/check.js draw"
+    },
+    {
+      "workflow_id": "finished",
+      "command": "node tools/check.js finished"
+    },
+    {
+      "workflow_id": "invalid",
+      "command": "node tools/check.js invalid"
+    },
+    {
+      "workflow_id": "roundtrip",
+      "command": "node tools/check.js roundtrip"
+    }
+  ]
+}

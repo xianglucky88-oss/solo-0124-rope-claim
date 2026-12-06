@@ -1,0 +1,393 @@
+{
+  "project_shape": "fullstack",
+  "name": "绳标争先",
+  "modules": [
+    {
+      "id": "actions",
+      "path": "domain/actions.js",
+      "responsibility": "参与拒绝未定义的出招",
+      "used_by": [
+        "invalid"
+      ]
+    },
+    {
+      "id": "demo",
+      "path": "domain/demo.js",
+      "responsibility": "提供完整本地示例输入",
+      "used_by": []
+    },
+    {
+      "id": "effort",
+      "path": "domain/effort.js",
+      "responsibility": "参与同招平衡、抓地不足时滑脱",
+      "used_by": [
+        "symmetry",
+        "slip"
+      ]
+    },
+    {
+      "id": "grip",
+      "path": "domain/grip.js",
+      "responsibility": "参与换握恢复体力",
+      "used_by": [
+        "recovery"
+      ]
+    },
+    {
+      "id": "input",
+      "path": "domain/input.js",
+      "responsibility": "参与空局与中心绳标、拒绝终局之后的动作、拒绝未定义的出招、回放可决定重算",
+      "used_by": [
+        "empty",
+        "finished",
+        "invalid",
+        "roundtrip"
+      ]
+    },
+    {
+      "id": "moves",
+      "path": "domain/moves.js",
+      "responsibility": "参与拒绝未定义的出招",
+      "used_by": [
+        "invalid"
+      ]
+    },
+    {
+      "id": "replay",
+      "path": "domain/replay.js",
+      "responsibility": "参与空局与中心绳标、先越线判胜、到时按绳标判胜、中线终局平分、拒绝终局之后的动作、回放可决定重算",
+      "used_by": [
+        "empty",
+        "line",
+        "time",
+        "draw",
+        "finished",
+        "roundtrip"
+      ]
+    },
+    {
+      "id": "reports",
+      "path": "domain/reports.js",
+      "responsibility": "参与回放可决定重算",
+      "used_by": [
+        "roundtrip"
+      ]
+    },
+    {
+      "id": "rope",
+      "path": "domain/rope.js",
+      "responsibility": "参与同招平衡、先越线判胜、中线终局平分",
+      "used_by": [
+        "symmetry",
+        "line",
+        "draw"
+      ]
+    },
+    {
+      "id": "round",
+      "path": "domain/round.js",
+      "responsibility": "参与同招平衡、换握恢复体力、到时按绳标判胜",
+      "used_by": [
+        "symmetry",
+        "recovery",
+        "time"
+      ]
+    },
+    {
+      "id": "run",
+      "path": "domain/run.js",
+      "responsibility": "装配并执行业务流程",
+      "used_by": [
+        "empty",
+        "symmetry",
+        "slip",
+        "recovery",
+        "line",
+        "time",
+        "draw",
+        "finished",
+        "invalid",
+        "roundtrip"
+      ]
+    },
+    {
+      "id": "slip",
+      "path": "domain/slip.js",
+      "responsibility": "参与抓地不足时滑脱",
+      "used_by": [
+        "slip"
+      ]
+    },
+    {
+      "id": "stamina",
+      "path": "domain/stamina.js",
+      "responsibility": "参与换握恢复体力",
+      "used_by": [
+        "recovery"
+      ]
+    },
+    {
+      "id": "state",
+      "path": "domain/state.js",
+      "responsibility": "参与空局与中心绳标",
+      "used_by": [
+        "empty"
+      ]
+    },
+    {
+      "id": "traction",
+      "path": "domain/traction.js",
+      "responsibility": "参与抓地不足时滑脱",
+      "used_by": [
+        "slip"
+      ]
+    },
+    {
+      "id": "verdict",
+      "path": "domain/verdict.js",
+      "responsibility": "参与先越线判胜、到时按绳标判胜、中线终局平分、拒绝终局之后的动作",
+      "used_by": [
+        "line",
+        "time",
+        "draw",
+        "finished"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "empty",
+      "name": "空局与中心绳标",
+      "entry": "原生网页提交同一 JSON / POST 计算接口",
+      "success": "空局与中心绳标",
+      "failure": "拒绝无效输入或该流程检查返回失败状态",
+      "verification": "node tools/check.js empty",
+      "steps": [
+        "将输入交给领域入口 run",
+        "根据 input、replay、state 完成业务求解并核对 空局与中心绳标"
+      ],
+      "module_ids": [
+        "run",
+        "input",
+        "replay",
+        "state"
+      ]
+    },
+    {
+      "id": "symmetry",
+      "name": "同招平衡",
+      "entry": "原生网页提交同一 JSON / POST 计算接口",
+      "success": "同招平衡",
+      "failure": "拒绝无效输入或该流程检查返回失败状态",
+      "verification": "node tools/check.js symmetry",
+      "steps": [
+        "将输入交给领域入口 run",
+        "根据 effort、round、rope 完成业务求解并核对 同招平衡"
+      ],
+      "module_ids": [
+        "run",
+        "effort",
+        "round",
+        "rope"
+      ]
+    },
+    {
+      "id": "slip",
+      "name": "抓地不足时滑脱",
+      "entry": "原生网页提交同一 JSON / POST 计算接口",
+      "success": "抓地不足时滑脱",
+      "failure": "拒绝无效输入或该流程检查返回失败状态",
+      "verification": "node tools/check.js slip",
+      "steps": [
+        "将输入交给领域入口 run",
+        "根据 traction、slip、effort 完成业务求解并核对 抓地不足时滑脱"
+      ],
+      "module_ids": [
+        "run",
+        "traction",
+        "slip",
+        "effort"
+      ]
+    },
+    {
+      "id": "recovery",
+      "name": "换握恢复体力",
+      "entry": "原生网页提交同一 JSON / POST 计算接口",
+      "success": "换握恢复体力",
+      "failure": "拒绝无效输入或该流程检查返回失败状态",
+      "verification": "node tools/check.js recovery",
+      "steps": [
+        "将输入交给领域入口 run",
+        "根据 stamina、grip、round 完成业务求解并核对 换握恢复体力"
+      ],
+      "module_ids": [
+        "run",
+        "stamina",
+        "grip",
+        "round"
+      ]
+    },
+    {
+      "id": "line",
+      "name": "先越线判胜",
+      "entry": "原生网页提交同一 JSON / POST 计算接口",
+      "success": "先越线判胜",
+      "failure": "拒绝无效输入或该流程检查返回失败状态",
+      "verification": "node tools/check.js line",
+      "steps": [
+        "将输入交给领域入口 run",
+        "根据 replay、rope、verdict 完成业务求解并核对 先越线判胜"
+      ],
+      "module_ids": [
+        "run",
+        "replay",
+        "rope",
+        "verdict"
+      ]
+    },
+    {
+      "id": "time",
+      "name": "到时按绳标判胜",
+      "entry": "原生网页提交同一 JSON / POST 计算接口",
+      "success": "到时按绳标判胜",
+      "failure": "拒绝无效输入或该流程检查返回失败状态",
+      "verification": "node tools/check.js time",
+      "steps": [
+        "将输入交给领域入口 run",
+        "根据 replay、round、verdict 完成业务求解并核对 到时按绳标判胜"
+      ],
+      "module_ids": [
+        "run",
+        "replay",
+        "round",
+        "verdict"
+      ]
+    },
+    {
+      "id": "draw",
+      "name": "中线终局平分",
+      "entry": "原生网页提交同一 JSON / POST 计算接口",
+      "success": "中线终局平分",
+      "failure": "拒绝无效输入或该流程检查返回失败状态",
+      "verification": "node tools/check.js draw",
+      "steps": [
+        "将输入交给领域入口 run",
+        "根据 replay、rope、verdict 完成业务求解并核对 中线终局平分"
+      ],
+      "module_ids": [
+        "run",
+        "replay",
+        "rope",
+        "verdict"
+      ]
+    },
+    {
+      "id": "finished",
+      "name": "拒绝终局之后的动作",
+      "entry": "原生网页提交同一 JSON / POST 计算接口",
+      "success": "拒绝终局之后的动作",
+      "failure": "拒绝无效输入或该流程检查返回失败状态",
+      "verification": "node tools/check.js finished",
+      "steps": [
+        "将输入交给领域入口 run",
+        "根据 input、replay、verdict 完成业务求解并核对 拒绝终局之后的动作"
+      ],
+      "module_ids": [
+        "run",
+        "input",
+        "replay",
+        "verdict"
+      ]
+    },
+    {
+      "id": "invalid",
+      "name": "拒绝未定义的出招",
+      "entry": "原生网页提交同一 JSON / POST 计算接口",
+      "success": "拒绝未定义的出招",
+      "failure": "拒绝无效输入或该流程检查返回失败状态",
+      "verification": "node tools/check.js invalid",
+      "steps": [
+        "将输入交给领域入口 run",
+        "根据 input、actions、moves 完成业务求解并核对 拒绝未定义的出招"
+      ],
+      "module_ids": [
+        "run",
+        "input",
+        "actions",
+        "moves"
+      ]
+    },
+    {
+      "id": "roundtrip",
+      "name": "回放可决定重算",
+      "entry": "原生网页提交同一 JSON / POST 计算接口",
+      "success": "回放可决定重算",
+      "failure": "拒绝无效输入或该流程检查返回失败状态",
+      "verification": "node tools/check.js roundtrip",
+      "steps": [
+        "将输入交给领域入口 run",
+        "根据 input、replay、reports 完成业务求解并核对 回放可决定重算"
+      ],
+      "module_ids": [
+        "run",
+        "input",
+        "replay",
+        "reports"
+      ]
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      {
+        "id": "empty",
+        "workflow_id": "empty",
+        "description": "空局与中心绳标"
+      },
+      {
+        "id": "symmetry",
+        "workflow_id": "symmetry",
+        "description": "同招平衡"
+      },
+      {
+        "id": "slip",
+        "workflow_id": "slip",
+        "description": "抓地不足时滑脱"
+      },
+      {
+        "id": "recovery",
+        "workflow_id": "recovery",
+        "description": "换握恢复体力"
+      },
+      {
+        "id": "line",
+        "workflow_id": "line",
+        "description": "先越线判胜"
+      },
+      {
+        "id": "time",
+        "workflow_id": "time",
+        "description": "到时按绳标判胜"
+      },
+      {
+        "id": "draw",
+        "workflow_id": "draw",
+        "description": "中线终局平分"
+      },
+      {
+        "id": "finished",
+        "workflow_id": "finished",
+        "description": "拒绝终局之后的动作"
+      },
+      {
+        "id": "invalid",
+        "workflow_id": "invalid",
+        "description": "拒绝未定义的出招"
+      },
+      {
+        "id": "roundtrip",
+        "workflow_id": "roundtrip",
+        "description": "回放可决定重算"
+      }
+    ]
+  }
+}
